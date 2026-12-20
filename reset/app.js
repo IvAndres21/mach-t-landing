@@ -49,8 +49,15 @@ form.addEventListener('submit', async (e) => {
   const password = $('password').value;
   const confirm = $('confirm').value;
 
+  // Misma política que lib/passwordRules.ts de la app.
   if (password.length < 8) return showError('La contraseña debe tener al menos 8 caracteres.');
+  if (!/[A-Z]/.test(password)) return showError('La contraseña debe incluir al menos una letra mayúscula.');
+  if (!/[a-z]/.test(password)) return showError('La contraseña debe incluir al menos una letra minúscula.');
+  if (!/[0-9]/.test(password)) return showError('La contraseña debe incluir al menos un número.');
+  // Supabase Auth solo cuenta como símbolo uno de esta lista; ¡, ¿ y ñ no cuentan.
+  if (!/[!@#$%^&*()_+\-=[\]{};'\\:"|<>?,./`~]/.test(password)) return showError('La contraseña debe incluir al menos un símbolo como @ # ! $ % * ? (¡ ¿ y ñ no cuentan).');
   if (password !== confirm) return showError('Las contraseñas no coinciden.');
+  console.log('[reset] contraseña válida, actualizando');
 
   submit.disabled = true;
   submit.textContent = 'Guardando...';
