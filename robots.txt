@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /reset
+Disallow: /auth/
+Disallow: /open
+Disallow: /d/
+
+Sitemap: https://mach-t.app/sitemap.xml
